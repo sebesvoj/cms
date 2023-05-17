@@ -51,7 +51,7 @@ if ($stm = $connect->prepare("SELECT * FROM posts")) {
 
         <div class="container mt-5">
             <div class="row justify-content-center">
-                <div class="col-md-8">
+                <div class="col-md-10">
                     <h1 class="display-1">Správa pčíspěvků</h1>
                     <table class="table table-striped table-hover">
                         <tr>
@@ -59,7 +59,7 @@ if ($stm = $connect->prepare("SELECT * FROM posts")) {
                             <th>Nadpis</th>
                             <th>Autorovo ID</th>
                             <th>Obsah</th>
-                            <th>Upravit | Smazat</th>
+                            <th></th>
                         </tr>
 
                         <?php while ($record = mysqli_fetch_assoc($result)) { ?>
@@ -77,8 +77,9 @@ if ($stm = $connect->prepare("SELECT * FROM posts")) {
                                 <td>
                                     <?php echo $record["content"]; ?>
                                 </td>
-                                <td><a href="posts_edit.php?id=<?php echo $record["id"]; ?>">Upravit</a> |
-                                    <a href="posts.php?delete=<?php echo $record["id"]; ?>">Smazat</a>
+                                <td><a href="posts_edit.php?id=<?php echo $record["id"]; ?>">Upravit</a><br>&nbsp;-------<br>
+                                    <a href="posts.php?delete=<?php echo $record["id"]; ?>">Smazat</a><br>&nbsp;-------<br>
+                                    <a href="output.php?id=<?php echo $record["id"]; ?>">Náhled</a>
                                 </td>
                             </tr>
 
