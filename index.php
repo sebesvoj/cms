@@ -91,5 +91,6 @@ if (isset($_POST["email"])) {
 
 
 <?php
+//ahoj
 include("includes/footer.php");
 ?>
