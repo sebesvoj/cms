@@ -5,16 +5,6 @@ include("includes/config.php");
 include("includes/functions.php");
 secure();
 
-if ($_SESSION["role"] == "admin") {
-    include("includes/header_admin.php");
-}
-else if ($_SESSION["role"] == "user") {
-    include("includes/header.php");
-}
-else {
-    include("includes/header_login.php");
-}
-
 if (isset($_GET["delete"])) {
     if ($stm = $connect->prepare("DELETE FROM posts WHERE id = ?")) {
         $stm->bind_param("i", $_GET["delete"]);
@@ -29,6 +19,17 @@ if (isset($_GET["delete"])) {
     } else {
         echo "Nepodařilo se.";
     }
+}
+
+
+if ($_SESSION["role"] == "admin") {
+    include("includes/header_admin.php");
+}
+else if ($_SESSION["role"] == "user") {
+    include("includes/header.php");
+}
+else {
+    include("includes/header_login.php");
 }
 
 if ($stm = $connect->prepare("SELECT * FROM posts")) {
@@ -95,7 +96,7 @@ if ($stm = $connect->prepare("SELECT * FROM posts")) {
 
         <?php
     } else {
-        echo "Nenalezeni žádné články.";
+        echo "Nenalezeny žádné články.";
     }
 
 

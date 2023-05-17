@@ -5,22 +5,14 @@ include("includes/config.php");
 include("includes/functions.php");
 secure();
 
-if ($_SESSION["role"] == "admin") {
-    include("includes/header_admin.php");
-}
-else if ($_SESSION["role"] == "user") {
-    include("includes/header.php");
-}
-else {
-    include("includes/header_login.php");
-}
+
 
 if (isset($_POST["title"])) {
     if ($stm = $connect->prepare("INSERT INTO posts (title, content, author, date) VALUES (?,?,?,?)")) {
         $stm->bind_param("ssis", $_POST["title"], $_POST["content"], $_SESSION["id"], $_POST["date"]);
         $stm->execute();
 
-        set_message("Nový článek " . $_GET["username"] . " byl úspěšně přidán.");
+        set_message("Nový článek byl úspěšně přidán.");
         header("Location: posts.php");
         $stm->close();
         die();
@@ -29,6 +21,16 @@ if (isset($_POST["title"])) {
     } else {
         echo "Nepodařilo se.";
     }
+}
+
+if ($_SESSION["role"] == "admin") {
+    include("includes/header_admin.php");
+}
+else if ($_SESSION["role"] == "user") {
+    include("includes/header.php");
+}
+else {
+    include("includes/header_login.php");
 }
 
 ?>

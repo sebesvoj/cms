@@ -4,20 +4,9 @@ include("includes/database.php");
 include("includes/config.php");
 include("includes/functions.php");
 
-if (isset($_SESSION["id"]) && $_SESSION["role"] == "admin") {
-    include("includes/header_admin.php");
-    header("Location: ./dashboard.php");
-    die();
-}
-else if (isset($_SESSION["id"]) && $_SESSION["role"] == "user") {
-    include("includes/header.php");
-    $id = $_SESSION["id"];
-    header("Location: ./posts_edit.php?id=$id");
-    die();
-}
-else {
-    include("includes/header_login.php");
-}
+//var_dump($_SESSION["id"]);
+
+
 
 //var_dump($_POST);
 
@@ -44,7 +33,7 @@ if (isset($_POST["email"])) {
 
             switch ($user["role"]) {
                 case "admin":
-                    header("Location: ./dashboard.php");    
+                    header("Location: ./dashboard.php");
                     die();                    
                 case "user":
                     header("Location: ./posts_edit.php?id=$id");
@@ -61,6 +50,23 @@ if (isset($_POST["email"])) {
         echo "Nepodařilo se přihlásit.";
     }
 }
+
+if (isset($_SESSION["id"])){
+    if ($_SESSION["role"] == "admin") {
+        header("Location: ./dashboard.php");
+        include("includes/header_admin.php");        
+        die();
+    }
+    else if ($_SESSION["role"] == "user") {
+        $id = $_SESSION["id"];
+        header("Location: ./posts_edit.php?id=$id");
+        include("includes/header.php");
+        die();
+    }    
+} else {
+    include("includes/header_login.php");
+}
+
 
 ?>
 

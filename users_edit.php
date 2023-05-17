@@ -5,19 +5,9 @@ include("includes/config.php");
 include("includes/functions.php");
 secure();
 
-if ($_SESSION["role"] == "admin") {
-    include("includes/header_admin.php");
-}
-else if ($_SESSION["role"] == "user") {
-    include("includes/header.php");
-}
-else {
-    include("includes/header_login.php");
-}
-
 if (isset($_POST["username"])) {
-    if ($stm = $connect->prepare("UPDATE users SET username = ?, email = ?, active = ? WHERE id = ?")) {
-        $stm->bind_param("sssi", $_POST["username"], $_POST["email"], $_POST["active"], $_GET["id"]); // "ss" = "string, string
+    if ($stm = $connect->prepare("UPDATE users SET username = ?, email = ?, role = ?, active = ? WHERE id = ?")) {
+        $stm->bind_param("ssssi", $_POST["username"], $_POST["email"], $_POST["role"], $_POST["active"], $_GET["id"]); // "ss" = "string, string
         $stm->execute();
 
         $stm->close();
@@ -44,6 +34,16 @@ if (isset($_POST["username"])) {
     }
 }
 
+if ($_SESSION["role"] == "admin") {
+    include("includes/header_admin.php");
+}
+else if ($_SESSION["role"] == "user") {
+    include("includes/header.php");
+}
+else {
+    include("includes/header_login.php");
+}
+
 if (isset($_GET["id"])) {
 
     if ($stm = $connect->prepare("SELECT * FROM users WHERE id = ?")) {
@@ -53,6 +53,8 @@ if (isset($_GET["id"])) {
 
         $result = $stm->get_result();
         $user = $result->fetch_assoc();
+
+        //var_dump($user);
 
         if ($user) {
 
@@ -86,13 +88,19 @@ if (isset($_GET["id"])) {
                                 <input type="password" id="password" name="password" class="form-control" />
                                 <label class="form-label" for="password">Heslo</label>
                             </div>
+                            <div class="form-outline mb-4">
+                                <select class="form-select" name="role" id="role">
+                                    <option <?php echo ($user["role"] == "user") ? "" : "selected"; ?> value="user">user</option>
+                                    <option <?php echo ($user["role"] == "admin") ? "selected" : ""; ?> value="admin">admin</option>
+                                </select>
+                            </div>
                             <!-- Active select -->
                             <div class="form-outline mb-4">
                                 <select class="form-select" name="active" id="active">
                                     <option <?php echo ($user["active"]) ? "selected" : ""; ?> value="1">Aktivní</option>
                                     <option <?php echo ($user["active"]) ? "" : "selected"; ?> value="0">Neaktivní</option>
                                 </select>
-                            </div>
+                            </div>                            
                             <!-- Submit button -->
                             <button type="submit" class="btn btn-primary btn-block">Aktualizovat uživatele</button>
                         </form>

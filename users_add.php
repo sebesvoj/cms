@@ -5,31 +5,30 @@ include("includes/config.php");
 include("includes/functions.php");
 secure();
 
-if ($_SESSION["role"] == "admin") {
-    include("includes/header_admin.php");
-}
-else if ($_SESSION["role"] == "user") {
-    include("includes/header.php");
-}
-else {
-    include("includes/header_login.php");
-}
-
 if (isset($_POST["username"])) {
-    if ($stm = $connect->prepare("INSERT INTO users (username, email, password, active) VALUES (?,?,?,?)")) {
+    if ($stm = $connect->prepare("INSERT INTO users (username, email, password, active, role) VALUES (?,?,?,?,?)")) {
         $hashed = SHA1($_POST["password"]);
-        $stm->bind_param("ssss", $_POST["username"], $_POST["email"], $hashed, $_POST["active"]); // "ss" = "string, string
+        $stm->bind_param("sssss", $_POST["username"], $_POST["email"], $hashed, $_POST["active"], $_POST["role"]); // "ss" = "string, string
         $stm->execute();
 
-        set_message("Nový uživatel " . $_GET["username"] . " byl úspěšně přidán.");
+        set_message("Nový uživatel byl úspěšně přidán.");
         header("Location: users.php");
         $stm->close();
         die();
 
-        
+
     } else {
         echo "Nepodařilo se.";
     }
+}
+
+
+if ($_SESSION["role"] == "admin") {
+    include("includes/header_admin.php");
+} else if ($_SESSION["role"] == "user") {
+    include("includes/header.php");
+} else {
+    include("includes/header_login.php");
 }
 
 ?>
@@ -61,6 +60,12 @@ if (isset($_POST["username"])) {
                     <select class="form-select" name="active" id="active">
                         <option value="1">Aktivní</option>
                         <option value="0">Neaktivní</option>
+                    </select>
+                </div>
+                <div class="form-outline mb-4">
+                    <select class="form-select" name="role" id="role">
+                        <option value="admin">Administrátor</option>
+                        <option value="user">Uživatel</option>
                     </select>
                 </div>
                 <!-- Submit button -->

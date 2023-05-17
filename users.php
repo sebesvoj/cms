@@ -5,16 +5,6 @@ include("includes/config.php");
 include("includes/functions.php");
 secure();
 
-if ($_SESSION["role"] == "admin") {
-    include("includes/header_admin.php");
-}
-else if ($_SESSION["role"] == "user") {
-    include("includes/header.php");
-}
-else {
-    include("includes/header_login.php");
-}
-
 if (isset($_GET["delete"])) {
     if ($stm = $connect->prepare("DELETE FROM users WHERE id = ?")) {
         $stm->bind_param("i", $_GET["delete"]);
@@ -29,6 +19,16 @@ if (isset($_GET["delete"])) {
     } else {
         echo "Nepodařilo se.";
     }
+}
+
+if ($_SESSION["role"] == "admin") {
+    include("includes/header_admin.php");
+}
+else if ($_SESSION["role"] == "user") {
+    include("includes/header.php");
+}
+else {
+    include("includes/header_login.php");
 }
 
 if ($stm = $connect->prepare("SELECT * FROM users")) {
@@ -50,7 +50,7 @@ if ($stm = $connect->prepare("SELECT * FROM users")) {
 
         <div class="container mt-5">
             <div class="row justify-content-center">
-                <div class="col-md-6">
+                <div class="col-md-8">
                     <h1 class="display-1">Správa uživatelů</h1>
                     <table class="table table-striped table-hover">
                         <tr>
@@ -58,6 +58,7 @@ if ($stm = $connect->prepare("SELECT * FROM users")) {
                             <th>username</th>
                             <th>Email</th>
                             <th>Status</th>
+                            <th>Role</th>
                             <th>Upravit | Smazat</th>
                         </tr>
 
@@ -75,6 +76,9 @@ if ($stm = $connect->prepare("SELECT * FROM users")) {
                                 </td>
                                 <td>
                                     <?php echo $record["active"]; ?>
+                                </td>
+                                <td>
+                                    <?php echo $record["role"]; ?>
                                 </td>
                                 <td><a href="users_edit.php?id=<?php echo $record["id"]; ?>">Upravit</a> |
                                     <a href="users.php?delete=<?php echo $record["id"]; ?>">Smazat</a>

@@ -1,19 +1,11 @@
 <?php
 
+// to do prirazovani clanku uzavateli, to same v add.
+
 include("includes/database.php");
 include("includes/config.php");
 include("includes/functions.php");
 secure_user();
-
-if ($_SESSION["role"] == "admin") {
-    include("includes/header_admin.php");
-}
-else if ($_SESSION["role"] == "user") {
-    include("includes/header.php");
-}
-else {
-    include("includes/header_login.php");
-}
 
 if (isset($_POST["title"])) {
     if ($stm = $connect->prepare("UPDATE posts SET title = ?, content = ?, date = ? WHERE id = ?")) {
@@ -49,6 +41,16 @@ if (isset($_GET["id"])) {
         }        
 
         //var_dump($_SESSION["a_id"]);
+
+        if ($_SESSION["role"] == "admin") {
+            include("includes/header_admin.php");
+        }
+        else if ($_SESSION["role"] == "user") {
+            include("includes/header.php");
+        }
+        else {
+            include("includes/header_login.php");
+        }
 
 
 
